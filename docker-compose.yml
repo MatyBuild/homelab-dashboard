@@ -1,0 +1,21 @@
+services:
+  dashboard:
+    build: .
+    image: apps-dashboard:latest
+    container_name: apps-dashboard
+    restart: unless-stopped
+    ports:
+      - "3023:3023"
+    volumes:
+      - dashboard-data:/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3023
+      - DATA_DIR=/data
+      # Customize the title shown in the browser tab and in the header (e.g. "Matyho služby").
+      - APP_NAME=Apps Dashboard
+      # UI language: "cz" (Czech) or "en" (English). Default: cz.
+      - APP_LANG=cz
+
+volumes:
+  dashboard-data:

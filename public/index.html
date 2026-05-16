@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apps Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="title"><span class="prompt">&gt;_</span> <span id="app-title">Apps Dashboard</span></h1>
+      <div class="topbar-row">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Všechny</button>
+          <button class="filter-btn" data-filter="public" data-i18n="filter_public">Veřejné</button>
+          <button class="filter-btn" data-filter="private" data-i18n="filter_private">Soukromé</button>
+        </div>
+        <div class="actions">
+          <button id="btn-list" class="icon-btn" data-i18n-title="btn_list_title" title="Seznam" aria-label="Seznam">
+            <span class="hamburger"><span></span><span></span><span></span></span>
+          </button>
+          <button id="btn-add" data-i18n="btn_add" data-i18n-title="btn_add_title" title="Přidat aplikaci">+ Přidat</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="grid-root" class="grid-root"></main>
+
+  <!-- Open-choice modal -->
+  <div class="modal-backdrop" id="open-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="open-modal" aria-label="×">×</button>
+      <h2 id="open-modal-title" data-i18n="open_modal_title">Otevřít aplikaci</h2>
+      <div class="open-choices" id="open-choices"></div>
+    </div>
+  </div>
+
+  <!-- Edit/Create modal -->
+  <div class="modal-backdrop" id="edit-modal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="edit-modal" aria-label="×">×</button>
+      <h2 id="edit-modal-title" data-i18n="new_app">Nová aplikace</h2>
+      <form id="edit-form" class="form">
+        <input type="hidden" name="id" />
+        <label><span data-i18n="label_name">Název</span><input name="name" required /></label>
+
+        <label><span data-i18n="label_logo">Logo (URL)</span>
+          <div class="logo-row">
+            <input name="logo" id="logo-input" placeholder="https://..." />
+            <button type="button" id="btn-search-logo" data-i18n="btn_logo_search">🔍 Hledat</button>
+          </div>
+          <div id="logo-preview" class="logo-preview"></div>
+          <div id="logo-results" class="logo-results"></div>
+        </label>
+
+        <label><span data-i18n="label_host">Host</span>
+          <select name="host_id" id="host-select">
+            <option value="" data-i18n="host_none">— (žádný)</option>
+          </select>
+        </label>
+
+        <label><span data-i18n="label_internal_addr">Interní adresa</span>
+          <div class="addr-mode" id="addr-no-host">
+            <input name="internal_ip" data-i18n-placeholder="placeholder_internal_ip" placeholder="192.168.0.162:8080" />
+          </div>
+          <div class="addr-mode" id="addr-host" hidden>
+            <span class="host-ip-display" id="host-ip-display">—</span>
+            <span class="addr-sep">:</span>
+            <input name="port" data-i18n-placeholder="placeholder_port" placeholder="port" />
+          </div>
+        </label>
+        <label><span data-i18n="label_domain">Doména</span><input name="domain" data-i18n-placeholder="placeholder_domain" placeholder="cloud.vanhat.cz" /></label>
+
+        <label class="checkbox">
+          <input type="checkbox" name="show_on_home" checked />
+          <span data-i18n="label_show_home">Zobrazit na hlavní stránce</span>
+        </label>
+
+        <label><span data-i18n="label_notes">Poznámky</span><textarea name="notes" rows="4"></textarea></label>
+
+        <div class="form-actions">
+          <button type="button" id="btn-delete" class="danger" data-i18n="btn_delete" hidden>Smazat</button>
+          <button type="submit" class="primary" data-i18n="btn_save">Uložit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- List modal -->
+  <div class="modal-backdrop" id="list-modal" hidden>
+    <div class="modal modal-full" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="list-modal" aria-label="×">×</button>
+      <button class="modal-hosts-btn" id="btn-open-hosts" data-i18n="btn_hosts">⚙ Hosti</button>
+      <h2 data-i18n="list_modal_title">Seznam všech aplikací</h2>
+      <div class="list-sort-bar">
+        <span class="list-sort-label" data-i18n="sort_label">Řadit:</span>
+        <button class="list-sort-btn" data-sort="name" data-i18n="col_name">Název</button>
+        <button class="list-sort-btn" data-sort="domain" data-i18n="col_domain">Doména</button>
+        <button class="list-sort-btn" data-sort="internal_ip" data-i18n="col_ip">IP adresa</button>
+        <button class="list-sort-btn" data-sort="notes" data-i18n="col_notes">Poznámky</button>
+      </div>
+      <div id="list-root" class="list-root"></div>
+    </div>
+  </div>
+
+  <!-- Hosts management modal -->
+  <div class="modal-backdrop" id="hosts-modal" hidden>
+    <div class="modal modal-full" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="hosts-modal" aria-label="×">×</button>
+      <h2 data-i18n="hosts_modal_title">Hosti / servery</h2>
+      <table class="list-table" id="hosts-table">
+        <thead>
+          <tr>
+            <th class="reorder-col" data-i18n="col_order">Pořadí</th>
+            <th data-i18n="col_name">Název</th>
+            <th data-i18n="col_internal_ip">Interní IP</th>
+            <th data-i18n="col_public_ipv4">Veřejná IPv4</th>
+            <th data-i18n="col_public_ipv6">Veřejná IPv6</th>
+            <th class="actions-cell" data-i18n="col_actions">Akce</th>
+          </tr>
+        </thead>
+        <tbody id="hosts-tbody"></tbody>
+        <tfoot>
+          <tr class="host-new-row">
+            <td></td>
+            <td><input id="new-host-name" data-i18n-placeholder="placeholder_host_name" placeholder="např. homelab" /></td>
+            <td><input id="new-host-internal" data-i18n-placeholder="placeholder_host_internal" placeholder="192.168.0.x" /></td>
+            <td><input id="new-host-ipv4" data-i18n-placeholder="placeholder_optional" placeholder="(volitelně)" /></td>
+            <td><input id="new-host-ipv6" data-i18n-placeholder="placeholder_optional" placeholder="(volitelně)" /></td>
+            <td class="actions-cell"><button id="btn-add-host" class="primary" data-i18n="btn_add">+ Přidat</button></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

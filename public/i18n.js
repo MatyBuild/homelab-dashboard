@@ -1,0 +1,148 @@
+window.I18N = {
+  cz: {
+    // topbar
+    filter_all: 'Všechny',
+    filter_public: 'Veřejné',
+    filter_private: 'Soukromé',
+    btn_list_title: 'Seznam',
+    btn_add: '+ Přidat',
+    btn_add_title: 'Přidat aplikaci',
+
+    // open-app modal
+    open_modal_title: 'Otevřít aplikaci',
+    open_modal_title_for: (name) => `Otevřít: ${name}`,
+    open_public: '🌐 Veřejně (doména)',
+    open_private: '🏠 Soukromě (interní IP)',
+
+    // edit/new app modal
+    new_app: 'Nová aplikace',
+    edit_app: (name) => `Upravit: ${name}`,
+    label_name: 'Název',
+    label_logo: 'Logo (URL)',
+    btn_logo_search: '🔍 Hledat',
+    label_host: 'Host',
+    host_none: '— (žádný)',
+    label_internal_addr: 'Interní adresa',
+    label_internal_ip_long: 'Interní IP / adresa',
+    placeholder_port: 'port',
+    placeholder_internal_ip: '192.168.0.162:8080',
+    label_domain: 'Doména',
+    placeholder_domain: 'cloud.vanhat.cz',
+    label_show_home: 'Zobrazit na hlavní stránce',
+    label_notes: 'Poznámky',
+    btn_save: 'Uložit',
+    btn_delete: 'Smazat',
+    btn_edit: 'Upravit',
+
+    // list modal
+    list_modal_title: 'Seznam všech aplikací',
+    btn_hosts: '⚙ Hosti',
+    sort_label: 'Řadit:',
+    col_name: 'Název',
+    col_domain: 'Doména',
+    col_ip: 'IP adresa',
+    col_notes: 'Poznámky',
+    col_actions: 'Akce',
+
+    // hosts modal
+    hosts_modal_title: 'Hosti / servery',
+    col_order: 'Pořadí',
+    col_internal_ip: 'Interní IP',
+    col_public_ipv4: 'Veřejná IPv4',
+    col_public_ipv6: 'Veřejná IPv6',
+    placeholder_host_name: 'např. homelab',
+    placeholder_host_internal: '192.168.0.x',
+    placeholder_optional: '(volitelně)',
+    move_up: 'Posunout nahoru',
+    move_down: 'Posunout dolů',
+
+    // sections / states
+    section_no_host: 'Bez hosta',
+    hidden_marker: '(skryto)',
+    empty_filter_prefix: 'Žádné aplikace pro tento filtr. Klikni na',
+    empty_apps: 'Žádné aplikace.',
+    empty_hosts: 'Žádní hosti. Přidej prvního v řádku níže.',
+    searching: 'Hledám…',
+    no_results: 'Nic nenalezeno.',
+
+    // dialogs / errors
+    confirm_delete: 'Opravdu smazat?',
+    confirm_delete_host: (name, count) => count
+      ? `Smazat hosta "${name}"?\n\n${count} aplikací ztratí přiřazení (zůstanou, ale bez hosta).`
+      : `Smazat hosta "${name}"?`,
+    err_prefix: 'Chyba: ',
+    err_load: 'Chyba načtení: ',
+    fill_name_first: 'Vyplň nejdřív název aplikace.',
+    host_name_required: 'Název hosta je povinný.',
+  },
+
+  en: {
+    filter_all: 'All',
+    filter_public: 'Public',
+    filter_private: 'Private',
+    btn_list_title: 'List',
+    btn_add: '+ Add',
+    btn_add_title: 'Add application',
+
+    open_modal_title: 'Open application',
+    open_modal_title_for: (name) => `Open: ${name}`,
+    open_public: '🌐 Public (domain)',
+    open_private: '🏠 Private (internal IP)',
+
+    new_app: 'New application',
+    edit_app: (name) => `Edit: ${name}`,
+    label_name: 'Name',
+    label_logo: 'Logo (URL)',
+    btn_logo_search: '🔍 Search',
+    label_host: 'Host',
+    host_none: '— (none)',
+    label_internal_addr: 'Internal address',
+    label_internal_ip_long: 'Internal IP / address',
+    placeholder_port: 'port',
+    placeholder_internal_ip: '192.168.0.162:8080',
+    label_domain: 'Domain',
+    placeholder_domain: 'cloud.example.com',
+    label_show_home: 'Show on home page',
+    label_notes: 'Notes',
+    btn_save: 'Save',
+    btn_delete: 'Delete',
+    btn_edit: 'Edit',
+
+    list_modal_title: 'All applications',
+    btn_hosts: '⚙ Hosts',
+    sort_label: 'Sort:',
+    col_name: 'Name',
+    col_domain: 'Domain',
+    col_ip: 'IP address',
+    col_notes: 'Notes',
+    col_actions: 'Actions',
+
+    hosts_modal_title: 'Hosts / servers',
+    col_order: 'Order',
+    col_internal_ip: 'Internal IP',
+    col_public_ipv4: 'Public IPv4',
+    col_public_ipv6: 'Public IPv6',
+    placeholder_host_name: 'e.g. homelab',
+    placeholder_host_internal: '192.168.0.x',
+    placeholder_optional: '(optional)',
+    move_up: 'Move up',
+    move_down: 'Move down',
+
+    section_no_host: 'No host',
+    hidden_marker: '(hidden)',
+    empty_filter_prefix: 'No applications for this filter. Click',
+    empty_apps: 'No applications.',
+    empty_hosts: 'No hosts. Add one in the row below.',
+    searching: 'Searching…',
+    no_results: 'Nothing found.',
+
+    confirm_delete: 'Really delete?',
+    confirm_delete_host: (name, count) => count
+      ? `Delete host "${name}"?\n\n${count} apps will lose their assignment (they remain, but without a host).`
+      : `Delete host "${name}"?`,
+    err_prefix: 'Error: ',
+    err_load: 'Load error: ',
+    fill_name_first: 'Fill in the application name first.',
+    host_name_required: 'Host name is required.',
+  },
+};
